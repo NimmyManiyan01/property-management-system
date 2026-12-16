@@ -1,0 +1,55 @@
+.staff-panel:has(.workspace-header) { width: min(100%, 74rem); }
+
+.workspace-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.workspace-header p { margin-bottom: .55rem; }
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .85rem;
+  margin-block: 1.5rem;
+}
+
+.workspace-tile {
+  display: grid;
+  gap: .4rem;
+  text-align: start;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: white;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+.workspace-tile[aria-pressed="true"] { border-color: var(--gold); background: var(--tint); }
+.workspace-tile span { color: var(--muted); font-size: .9rem; }
+
+.workspace-section {
+  border-top: 1px solid var(--line);
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+}
+
+.workspace-section .form { max-width: 36rem; }
+
+.workspace-section select, .workspace-invitation input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  padding: .65rem;
+  background: white;
+  font: inherit;
+}
+
+.workspace-invitation { display: grid; gap: .4rem; margin-top: .8rem; max-width: 36rem; }
+.workspace-audit { padding-left: 1.25rem; overflow-wrap: anywhere; }
+.workspace-audit li + li { margin-top: .35rem; }
