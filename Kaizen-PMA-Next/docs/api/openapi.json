@@ -1,0 +1,1449 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kaizen PMA Starter",
+    "version": "0.2.0"
+  },
+  "servers": [
+    {
+      "url": "/api/v1",
+      "description": "Same-origin gateway"
+    }
+  ],
+  "paths": {
+    "/auth/csrf": {
+      "get": {
+        "summary": "Get a CSRF token for the active session",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Csrf"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Permission denied"
+          }
+        }
+      }
+    },
+    "/auth/public/signup": {
+      "post": {
+        "summary": "Register a verified public user and start a signed-in session",
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Invalid credentials or sign-in required"
+          },
+          "403": {
+            "description": "Permission denied or missing CSRF token"
+          },
+          "409": {
+            "description": "Account already exists"
+          },
+          "503": {
+            "description": "Local OTP disabled"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublicSignup"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/public/login": {
+      "post": {
+        "summary": "Sign in with full name or email and password",
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Invalid credentials or sign-in required"
+          },
+          "403": {
+            "description": "Permission denied or missing CSRF token"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublicLogin"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/staff/signup": {
+      "post": {
+        "summary": "Redeem the private local staff invitation",
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Invalid credentials or sign-in required"
+          },
+          "403": {
+            "description": "Permission denied or missing CSRF token"
+          },
+          "409": {
+            "description": "Account already exists"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StaffSignup"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/staff/login": {
+      "post": {
+        "summary": "Sign in as Kaizen staff",
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Invalid credentials or sign-in required"
+          },
+          "403": {
+            "description": "Permission denied or missing CSRF token"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Credentials"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "summary": "Read active account and current roles",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Permission denied"
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "summary": "End the active session",
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Invalid credentials or sign-in required"
+          },
+          "403": {
+            "description": "Permission denied or missing CSRF token"
+          }
+        }
+      }
+    },
+    "/explorer/properties": {
+      "get": {
+        "summary": "List the newest 50 published properties",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Listing"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Permission denied"
+          }
+        }
+      }
+    },
+    "/owner/properties": {
+      "get": {
+        "summary": "List up to 50 properties owned by this account",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Listing"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Permission denied"
+          }
+        }
+      },
+      "post": {
+        "summary": "Publish a property and activate Owner access",
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Listing"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Invalid credentials or sign-in required"
+          },
+          "403": {
+            "description": "Permission denied or missing CSRF token"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewListing"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff/status": {
+      "get": {
+        "summary": "Check application and database health as Company Administrator",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "403": {
+            "description": "Permission denied"
+          }
+        }
+      }
+    },
+    "/auth/public/otp/request": {
+      "post": {
+        "summary": "Request a signup or password-reset OTP",
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OtpRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocalOtp"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or expired OTP"
+          },
+          "403": {
+            "description": "CSRF verification failed"
+          },
+          "429": {
+            "description": "Resend requested too soon"
+          },
+          "503": {
+            "description": "Local OTP disabled"
+          }
+        },
+        "parameters": [
+          {
+            "name": "purpose",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "signup",
+                "reset"
+              ],
+              "default": "signup"
+            },
+            "description": "Password reset uses the PHONE channel."
+          }
+        ]
+      }
+    },
+    "/auth/public/otp/verify": {
+      "post": {
+        "summary": "Verify a signup or password-reset OTP",
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OtpVerification"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input or expired OTP"
+          },
+          "403": {
+            "description": "CSRF verification failed"
+          },
+          "503": {
+            "description": "Local OTP disabled"
+          }
+        },
+        "parameters": [
+          {
+            "name": "purpose",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "signup",
+                "reset"
+              ],
+              "default": "signup"
+            },
+            "description": "Password reset uses the PHONE channel."
+          }
+        ]
+      }
+    },
+    "/auth/public/password/reset": {
+      "post": {
+        "summary": "Set a new password after phone verification",
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswordReset"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Password changed"
+          },
+          "400": {
+            "description": "Input is invalid or phone verification is missing"
+          },
+          "403": {
+            "description": "CSRF verification failed"
+          }
+        }
+      }
+    },
+    "/auth/public/social": {
+      "post": {
+        "summary": "Sign in or register a public user using Firebase",
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SocialLogin"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Public session created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Request body is invalid"
+          },
+          "401": {
+            "description": "Provider token is invalid"
+          },
+          "403": {
+            "description": "CSRF verification failed"
+          },
+          "409": {
+            "description": "Account conflict"
+          },
+          "503": {
+            "description": "Social authentication is not configured"
+          }
+        }
+      }
+    },
+    "/staff/workspace": {
+      "get": {
+        "summary": "List permitted staff modules",
+        "servers": [
+          {
+            "url": "http://127.0.0.1:3001/api/v1"
+          }
+        ],
+        "security": [
+          {
+            "staffGate": [],
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffWorkspaceAccess"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Staff sign-in required"
+          },
+          "403": {
+            "description": "Access denied or verification failed"
+          },
+          "404": {
+            "description": "Private route or resource unavailable"
+          }
+        }
+      }
+    },
+    "/staff/workspace/modules/{module}": {
+      "get": {
+        "summary": "Open an allowed staff module",
+        "servers": [
+          {
+            "url": "http://127.0.0.1:3001/api/v1"
+          }
+        ],
+        "security": [
+          {
+            "staffGate": [],
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffModuleAccess"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Staff sign-in required"
+          },
+          "403": {
+            "description": "Access denied or verification failed"
+          },
+          "404": {
+            "description": "Private route or resource unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "module",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/StaffModule"
+            }
+          }
+        ]
+      }
+    },
+    "/staff/workspace/health": {
+      "get": {
+        "summary": "Check application and database health",
+        "servers": [
+          {
+            "url": "http://127.0.0.1:3001/api/v1"
+          }
+        ],
+        "security": [
+          {
+            "staffGate": [],
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffHealth"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Staff sign-in required"
+          },
+          "403": {
+            "description": "Access denied or verification failed"
+          },
+          "404": {
+            "description": "Private route or resource unavailable"
+          }
+        }
+      }
+    },
+    "/staff/workspace/audit": {
+      "get": {
+        "summary": "List recent role events",
+        "servers": [
+          {
+            "url": "http://127.0.0.1:3001/api/v1"
+          }
+        ],
+        "security": [
+          {
+            "staffGate": [],
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StaffRoleAuditEvent"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Staff sign-in required"
+          },
+          "403": {
+            "description": "Access denied or verification failed"
+          },
+          "404": {
+            "description": "Private route or resource unavailable"
+          }
+        }
+      }
+    },
+    "/staff/workspace/invitations": {
+      "post": {
+        "summary": "Invite a specialist",
+        "servers": [
+          {
+            "url": "http://127.0.0.1:3001/api/v1"
+          }
+        ],
+        "security": [
+          {
+            "staffGate": [],
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpecialistInvitation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Staff sign-in required"
+          },
+          "403": {
+            "description": "Access denied or verification failed"
+          },
+          "404": {
+            "description": "Private route or resource unavailable"
+          },
+          "409": {
+            "description": "Account or assignment conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpecialistInvitationRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff/workspace/assignments": {
+      "post": {
+        "summary": "Change a specialist assignment",
+        "servers": [
+          {
+            "url": "http://127.0.0.1:3001/api/v1"
+          }
+        ],
+        "security": [
+          {
+            "staffGate": [],
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Staff sign-in required"
+          },
+          "403": {
+            "description": "Access denied or verification failed"
+          },
+          "404": {
+            "description": "Private route or resource unavailable"
+          },
+          "409": {
+            "description": "Account or assignment conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StaffAssignment"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff/workspace/revocations": {
+      "post": {
+        "summary": "Revoke a specialist assignment",
+        "servers": [
+          {
+            "url": "http://127.0.0.1:3001/api/v1"
+          }
+        ],
+        "security": [
+          {
+            "staffGate": [],
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Staff sign-in required"
+          },
+          "403": {
+            "description": "Access denied or verification failed"
+          },
+          "404": {
+            "description": "Private route or resource unavailable"
+          },
+          "409": {
+            "description": "Account or assignment conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StaffRevocation"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/staff/specialist-signup": {
+      "post": {
+        "summary": "Register an invited specialist",
+        "servers": [
+          {
+            "url": "http://127.0.0.1:3001/api/v1"
+          }
+        ],
+        "security": [
+          {
+            "staffGate": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "403": {
+            "description": "Access denied or verification failed"
+          },
+          "404": {
+            "description": "Private route or resource unavailable"
+          },
+          "409": {
+            "description": "Account or assignment conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpecialistSignup"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Credentials": {
+        "type": "object",
+        "required": [
+          "email",
+          "password"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 254
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "maxLength": 72
+          }
+        }
+      },
+      "StaffSignup": {
+        "type": "object",
+        "required": [
+          "email",
+          "password",
+          "invitation"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 254
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "maxLength": 72
+          },
+          "invitation": {
+            "type": "string",
+            "maxLength": 256
+          }
+        }
+      },
+      "Csrf": {
+        "type": "object",
+        "required": [
+          "headerName",
+          "token"
+        ],
+        "properties": {
+          "headerName": {
+            "type": "string"
+          },
+          "token": {
+            "type": "string"
+          }
+        }
+      },
+      "Session": {
+        "type": "object",
+        "required": [
+          "email",
+          "accountType",
+          "roles"
+        ],
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "accountType": {
+            "type": "string",
+            "enum": [
+              "PUBLIC",
+              "STAFF"
+            ]
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "NewListing": {
+        "type": "object",
+        "required": [
+          "title",
+          "city"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "city": {
+            "type": "string",
+            "maxLength": 80
+          }
+        }
+      },
+      "Listing": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "city"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "title": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          }
+        }
+      },
+      "Health": {
+        "type": "object",
+        "required": [
+          "application",
+          "database",
+          "checkedAt"
+        ],
+        "properties": {
+          "application": {
+            "type": "string"
+          },
+          "database": {
+            "type": "string"
+          },
+          "checkedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "PublicLogin": {
+        "type": "object",
+        "required": [
+          "identifier",
+          "password"
+        ],
+        "properties": {
+          "identifier": {
+            "type": "string",
+            "maxLength": 254,
+            "description": "Full name or email address"
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "maxLength": 72
+          }
+        }
+      },
+      "PublicSignup": {
+        "type": "object",
+        "required": [
+          "firstName",
+          "lastName",
+          "phone",
+          "email",
+          "password",
+          "confirmPassword"
+        ],
+        "properties": {
+          "firstName": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "lastName": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "phone": {
+            "type": "string",
+            "pattern": "^\\+[1-9][0-9]{7,14}$"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 254
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "minLength": 12,
+            "maxLength": 72,
+            "description": "At least one lowercase ASCII letter, uppercase ASCII letter, digit, and ASCII punctuation character. Maximum 72 UTF-8 bytes."
+          },
+          "confirmPassword": {
+            "type": "string",
+            "format": "password",
+            "minLength": 12,
+            "maxLength": 72,
+            "description": "Must match password."
+          }
+        }
+      },
+      "OtpRequest": {
+        "type": "object",
+        "required": [
+          "channel",
+          "destination"
+        ],
+        "properties": {
+          "channel": {
+            "type": "string",
+            "enum": [
+              "EMAIL",
+              "PHONE"
+            ]
+          },
+          "destination": {
+            "type": "string",
+            "maxLength": 254
+          }
+        }
+      },
+      "OtpVerification": {
+        "type": "object",
+        "required": [
+          "channel",
+          "destination",
+          "code"
+        ],
+        "properties": {
+          "channel": {
+            "type": "string",
+            "enum": [
+              "EMAIL",
+              "PHONE"
+            ]
+          },
+          "destination": {
+            "type": "string",
+            "maxLength": 254
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^[0-9]{6}$"
+          }
+        }
+      },
+      "LocalOtp": {
+        "type": "object",
+        "required": [
+          "localCode",
+          "expiresInSeconds"
+        ],
+        "properties": {
+          "localCode": {
+            "type": "string",
+            "pattern": "^[0-9]{6}$",
+            "description": "Displayed only in the local development profile"
+          },
+          "expiresInSeconds": {
+            "type": "integer",
+            "example": 300
+          }
+        }
+      },
+      "PasswordReset": {
+        "type": "object",
+        "required": [
+          "phone",
+          "password",
+          "confirmPassword"
+        ],
+        "properties": {
+          "phone": {
+            "type": "string",
+            "pattern": "^\\+[1-9][0-9]{7,14}$"
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "minLength": 12,
+            "maxLength": 72,
+            "description": "At least one lowercase ASCII letter, uppercase ASCII letter, digit, and ASCII punctuation character. Maximum 72 UTF-8 bytes."
+          },
+          "confirmPassword": {
+            "type": "string",
+            "format": "password",
+            "minLength": 12,
+            "maxLength": 72,
+            "description": "Must match password."
+          }
+        }
+      },
+      "SocialLogin": {
+        "type": "object",
+        "required": [
+          "idToken"
+        ],
+        "properties": {
+          "idToken": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Firebase ID token issued by the configured Google or Apple Firebase sign-in provider."
+          }
+        }
+      },
+      "StaffModule": {
+        "type": "string",
+        "enum": [
+          "property-advertising",
+          "legal-compliance",
+          "finance-profitability",
+          "crm-entitlement",
+          "software-operations",
+          "customer-care"
+        ]
+      },
+      "StaffWorkspaceAccess": {
+        "type": "object",
+        "required": [
+          "allAccess",
+          "modules"
+        ],
+        "properties": {
+          "allAccess": {
+            "type": "boolean"
+          },
+          "modules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StaffModule"
+            }
+          }
+        }
+      },
+      "StaffModuleAccess": {
+        "type": "object",
+        "required": [
+          "module"
+        ],
+        "properties": {
+          "module": {
+            "$ref": "#/components/schemas/StaffModule"
+          }
+        }
+      },
+      "SpecialistInvitationRequest": {
+        "type": "object",
+        "required": [
+          "email",
+          "module"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 254
+          },
+          "module": {
+            "$ref": "#/components/schemas/StaffModule"
+          }
+        }
+      },
+      "SpecialistInvitation": {
+        "type": "object",
+        "required": [
+          "token",
+          "expiresAt"
+        ],
+        "properties": {
+          "token": {
+            "type": "string",
+            "pattern": "^kaa_[A-Za-z0-9_-]{43}$"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "SpecialistSignup": {
+        "type": "object",
+        "required": [
+          "email",
+          "password",
+          "invitation"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 254
+          },
+          "password": {
+            "type": "string",
+            "minLength": 12,
+            "maxLength": 72,
+            "format": "password"
+          },
+          "invitation": {
+            "type": "string",
+            "pattern": "^kaa_[A-Za-z0-9_-]{43}$"
+          }
+        }
+      },
+      "StaffAssignment": {
+        "type": "object",
+        "required": [
+          "email",
+          "module"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 254
+          },
+          "module": {
+            "$ref": "#/components/schemas/StaffModule"
+          }
+        }
+      },
+      "StaffRevocation": {
+        "type": "object",
+        "required": [
+          "email"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 254
+          }
+        }
+      },
+      "StaffHealth": {
+        "type": "object",
+        "required": [
+          "application",
+          "database",
+          "checkedAt"
+        ],
+        "properties": {
+          "application": {
+            "type": "string"
+          },
+          "database": {
+            "type": "string"
+          },
+          "checkedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "StaffRoleAuditEvent": {
+        "type": "object",
+        "required": [
+          "actorEmail",
+          "subjectEmail",
+          "action",
+          "module",
+          "occurredAt"
+        ],
+        "properties": {
+          "actorEmail": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 254
+          },
+          "subjectEmail": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 254
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "INVITED",
+              "ACCEPTED",
+              "ASSIGNED",
+              "REVOKED"
+            ]
+          },
+          "module": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StaffModule"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "JSESSIONID"
+      },
+      "csrf": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-CSRF-TOKEN"
+      },
+      "staffGate": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "kaizen_staff_gate"
+      }
+    }
+  }
+}
