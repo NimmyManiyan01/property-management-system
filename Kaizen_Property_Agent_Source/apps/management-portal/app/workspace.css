@@ -118,6 +118,8 @@ main:not(.login-shell) { max-width:1600px; margin:0 auto; padding:26px clamp(14p
 .property-card.is-active { border-color:#a67b43; background:#fffbf4; }
 .property-card .save { position:absolute; inset-inline-end:6px; top:7px; color:#976529; }
 .asset-icon { width:42px; height:42px; border-radius:9px; display:grid; place-items:center; flex:none; color:#624b31; background:#f1e8d9; }
+.landing-return { display:inline-flex; margin:.15rem 0 1.15rem; color:#7b6244; font-size:.86rem; font-weight:650; text-underline-offset:.2rem; }
+.landing-return:hover { color:var(--navy); }
 .card-content { flex:1; min-width:0; }
 .card-content small { display:block; margin-inline-end:26px; }
 .card-content .property-name { display:block; padding:0; border:0; }

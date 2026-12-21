@@ -10,6 +10,8 @@ import { Directory } from './directory';
 import { Portfolio,Vacancy } from './portfolio';
 import { Badge,WorkflowPage,WorkTable } from './workflows';
 
+const landingOrigin=process.env.NEXT_PUBLIC_LANDING_ORIGIN||'http://127.0.0.1:3100';
+
 const pages=[
   ['dashboard','Dashboard','لوحة التحكم',LayoutDashboard],
   ['explorer','Property Explorer','مستكشف العقارات',Map],
@@ -121,6 +123,7 @@ export default function Workspace() {
   if (!data) return <main className="login-shell"><section className="panel login-panel">
     <div className="asset-icon"><House size={25}/></div><h1>Kaizen Property Agent</h1>
     <p>Sign in to your assigned portfolio, leasing pipeline and map.</p>
+    <a className="landing-return" href={landingOrigin}>← Back to Kaizen landing page</a>
     {error&&<p className="flash error" role="alert">{error}</p>}
     {loading?<p role="status">Checking session…</p>:<form onSubmit={signIn}>
       <label>Username<input name="username" autoComplete="username" defaultValue="shriya" required/></label>
