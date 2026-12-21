@@ -1,0 +1,47 @@
+/* One polished-gold finish, with a passing glint, for every gold button on the public site. */
+.landing-page .landing-stage .landing-hero .landing-btn-primary,
+.landing-page .pricing-stage .landing-btn-primary,
+.landing-page .faq-section .landing-btn-primary,
+.landing-page .engine-explorer,
+.site-page .landing-btn-primary,
+.access-page .btn-primary {
+  overflow: hidden;
+  isolation: isolate;
+  color: #1b1a16;
+  background: linear-gradient(100deg, #bd9650, #dcbb74 26%, #f9e8b2 50%, #d9b66c 74%, #bd9650);
+  border: 1px solid #f3dc9c;
+  box-shadow: 0 4px 16px rgb(215 181 114 / 28%), inset 0 1px 0 rgb(255 250 228 / 65%);
+}
+:is(.landing-page, .site-page) .landing-btn-primary, .access-page .btn-primary { position: relative; }
+.landing-page .landing-stage .landing-hero .landing-btn-primary:hover,
+.landing-page .pricing-stage .landing-btn-primary:hover,
+.landing-page .faq-section .landing-btn-primary:hover,
+.landing-page .engine-explorer:hover,
+.site-page .landing-btn-primary:hover:not(:disabled),
+.access-page .btn-primary:hover:not(:disabled) {
+  background: linear-gradient(100deg, #cda55c, #e8ca85 26%, #fff2c6 50%, #e5c47c 74%, #cda55c);
+  box-shadow: 0 6px 22px rgb(230 196 124 / 42%), inset 0 1px 0 rgb(255 250 228 / 80%);
+}
+/* The glint sits under the label, so the text stays readable as it passes. */
+:is(.landing-page, .site-page) .landing-btn-primary::after,
+.access-page .btn-primary::after,
+.landing-page .engine-explorer::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 32%, rgb(255 253 242 / 90%) 50%, transparent 68%);
+  content: '';
+  pointer-events: none;
+  transform: translateX(-100%);
+  animation: gold-glint 4.5s ease-in-out infinite;
+}
+:is(.landing-page, .site-page) .landing-btn-primary:disabled::after, .access-page .btn-primary:disabled::after { animation: none; }
+@keyframes gold-glint {
+  0%, 55% { transform: translateX(-100%); }
+  85%, 100% { transform: translateX(100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.landing-page, .site-page) .landing-btn-primary::after,
+  .access-page .btn-primary::after,
+  .landing-page .engine-explorer::after { animation: none; }
+}

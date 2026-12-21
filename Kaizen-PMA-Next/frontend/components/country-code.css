@@ -1,0 +1,31 @@
+/* Searchable country code beside a phone number. */
+.phone-input { display: flex; gap: .3rem; }
+.phone-input > input { flex: 1; padding-inline: .55rem !important; }
+.phone-input, .country-field { position: relative; }
+.country-code { flex: none; }
+.country-button { display: inline-flex; align-items: center; justify-content: space-between; gap: .15rem; box-sizing: border-box; height: 2.4rem; padding: 0 .3rem 0 .5rem; color: #f2f6fa; background: rgb(56 75 93 / 88%); border: 1.5px solid rgb(150 174 194 / 40%); border-radius: .5rem; font: inherit; font-size: .9rem; font-weight: 400; white-space: nowrap; cursor: pointer; }
+.country-button svg { flex: none; color: #b4c1cd; }
+.country-button:hover { border-color: rgb(215 181 114 / 75%); }
+.country-button:focus-visible { outline: 2px solid #e5c889; outline-offset: 1px; }
+.country-panel { position: absolute; z-index: 20; inset-block-start: calc(100% + .35rem); inset-inline-end: 0; box-sizing: border-box; width: max(100%, 17rem); max-width: calc(100vw - 3rem); padding: .5rem; color: #e3eaf1; background: #1b2e41; border: 1px solid rgb(150 174 194 / 45%); border-radius: .65rem; box-shadow: 0 16px 32px rgb(3 9 17 / 45%); font-size: .9rem; font-weight: 400; }
+.country-search { position: relative; }
+.country-search svg { position: absolute; inset-block-start: calc(50% - 8px); inset-inline-start: .7rem; color: #b4c1cd; pointer-events: none; }
+.country-panel .country-search input { box-sizing: border-box; width: 100%; height: 2.4rem; margin: 0; padding-inline: 2.2rem .7rem !important; }
+.country-panel ul { position: relative; max-height: 13.5rem; margin: .4rem 0 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; list-style: none; scrollbar-width: thin; scrollbar-color: #5d7488 transparent; }
+.country-panel li { display: flex; justify-content: space-between; gap: 1rem; margin: 0; padding: .45rem .7rem; border-radius: .4rem; line-height: 1.4; cursor: pointer; }
+.country-panel li bdi { color: #b4c1cd; }
+.country-panel li:is(.is-active, :hover) { background: rgb(150 174 194 / 18%); }
+.country-panel li[aria-selected="true"], .country-panel li[aria-selected="true"] bdi { color: #ecd08e; font-weight: 600; }
+.country-panel p { margin: 0 !important; padding: .7rem; }
+.country-field { display: grid; align-content: start; gap: .3rem; color: #f2f6fa; font-weight: 600; }
+.country-field .country-code { display: grid; }
+.country-field .country-button { width: 100%; height: auto; padding: .65rem .75rem; background: #21364c; border-width: 1px; border-color: rgb(150 174 194 / 45%); border-radius: .45rem; font-size: inherit; line-height: inherit; }
+.country-field .country-panel { inset-inline: 0 auto; }
+@media (max-width: 480px) {
+  .property-form .country-button { height: 2.75rem; font-size: 1rem; }
+  .country-panel li { padding-block: .65rem; }
+}
+/* The landing card is narrow on small laptops: name and phone take a full row each so long numbers stay visible. */
+@media (min-width: 1001px) and (max-width: 1400px) {
+  .landing-page .property-form :is(label:has([name="fullName"]), .property-field) { grid-column: 1 / -1; }
+}

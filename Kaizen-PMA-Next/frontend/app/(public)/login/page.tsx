@@ -1,9 +1,9 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
-import { PublicAccess } from '@/components/access-layout';
-import { SignInForm } from '@/components/auth';
+import { AccountCard, AccountPage } from '@/components/account-page';
 
-export const metadata: Metadata = { title: 'Sign in', robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: 'Sign in or register', robots: { index: false, follow: false } };
 
 export default function Page() {
-  return <PublicAccess mode="login"><SignInForm /></PublicAccess>;
+  return <Suspense fallback={<AccountCard register={false} />}><AccountPage /></Suspense>;
 }

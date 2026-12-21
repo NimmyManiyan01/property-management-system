@@ -1,9 +1,6 @@
-import type { Metadata } from 'next';
-import { PublicAccess } from '@/components/access-layout';
-import { SignUpForm } from '@/components/auth';
+import { redirect } from 'next/navigation';
 
-export const metadata: Metadata = { title: 'Create an account', robots: { index: false, follow: false } };
-
+/** Registration lives on the account page. This keeps older links working. */
 export default function Page() {
-  return <PublicAccess mode="signup"><SignUpForm /></PublicAccess>;
+  redirect('/login?mode=register');
 }

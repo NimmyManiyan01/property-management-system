@@ -1,0 +1,4 @@
+.nav-progress { position: fixed; z-index: 100; inset-block-start: 0; inset-inline: 0; height: 3px; background: #e3c27c; transform-origin: left; animation: nav-progress 6s cubic-bezier(.1, .7, .2, 1) forwards; pointer-events: none; }
+html[dir="rtl"] .nav-progress { transform-origin: right; }
+@keyframes nav-progress { from { transform: scaleX(.12); } to { transform: scaleX(.92); } }
+@media (prefers-reduced-motion: reduce) { .nav-progress { animation: none; } }

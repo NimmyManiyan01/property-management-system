@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { checkPassword, fields, messageOf, request } from '@/lib/api';
+import { useArabic } from '@/lib/language';
 
 type Challenge = {
   localCode: string;
@@ -21,12 +22,16 @@ export function RecoveryForm({ scope, onDone }: {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const staff = scope === 'staff';
+  const arabic = useArabic() && !staff;
+  const t = (en: string, ar: string) => (arabic ? ar : en);
   const endpoint = '/auth/' + scope + '/recovery';
 
+  // Developers can open /forgot-password?test=1 on this computer to get a code without email.
   useEffect(() => {
     const { hostname } = window.location;
-    setLoopback(hostname === 'localhost' || hostname === '127.0.0.1');
-  }, []);
+    const test = staff || new URLSearchParams(window.location.search).get('test') === '1';
+    setLoopback(test && (hostname === 'localhost' || hostname === '127.0.0.1'));
+  }, [staff]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -86,7 +91,7 @@ export function RecoveryForm({ scope, onDone }: {
       setChallenge(undefined);
       setDone(true);
     } catch (failure) {
-      setError(messageOf(failure));
+      setError(messageOf(failure, arabic));
     } finally {
       setBusy(false);
     }
@@ -102,14 +107,14 @@ export function RecoveryForm({ scope, onDone }: {
     return (
       <>
         <p className="notice success" role="status">
-          Password updated. Sign in with your new password.
+          {t('Password updated. Sign in with your new password.', 'تم تحديث كلمة المرور. سجّل الدخول بكلمة المرور الجديدة.')}
         </p>
 
         {onDone
           ? <button type="button" className="btn btn-primary" onClick={onDone}>
               Back to staff sign in
             </button>
-          : <Link className="btn btn-primary" href="/login">Back to sign in</Link>}
+          : <Link className="btn btn-primary" href="/login">{t('Back to sign in', 'العودة لتسجيل الدخول')}</Link>}
       </>
     );
   }
@@ -121,18 +126,17 @@ export function RecoveryForm({ scope, onDone }: {
           <>
             {challenge ? (
               <div className="notice" role="status">
-                Local test OTP <strong>{challenge.localCode}</strong>
-                <p>Enter this code within {Math.ceil(challenge.expiresInSeconds / 60)} minutes.</p>
+                {t('Local test code', 'رمز اختبار محلي')} <strong>{challenge.localCode}</strong>
+                <p>{t(`Enter this code within ${Math.ceil(challenge.expiresInSeconds / 60)} minutes.`, `أدخل الرمز خلال ${Math.ceil(challenge.expiresInSeconds / 60)} دقائق.`)}</p>
               </div>
             ) : (
               <p className="notice" role="status">
-                If a matching account exists, a reset code will be sent to its registered email.
-                That code expires in 15 minutes.
+                {t('If a matching account exists, a reset code will be sent to its registered email. That code expires in 15 minutes.', 'إذا وُجد حساب مطابق فسيُرسل رمز إلى بريده المسجل. تنتهي صلاحية الرمز خلال 15 دقيقة.')}
               </p>
             )}
 
             <label>
-              {challenge ? 'Reset OTP' : 'Reset code'}
+              {t('Reset code', 'رمز إعادة التعيين')}
               <input
                 name="code"
                 required
@@ -146,50 +150,50 @@ export function RecoveryForm({ scope, onDone }: {
             </label>
 
             <label>
-              New password
+              {t('New password', 'كلمة المرور الجديدة')}
               <input name="password" type="password" required minLength={12}
                 maxLength={72} autoComplete="new-password" />
             </label>
 
             <label>
-              Confirm new password
+              {t('Confirm new password', 'تأكيد كلمة المرور الجديدة')}
               <input name="confirmPassword" type="password" required minLength={12}
                 maxLength={72} autoComplete="new-password" />
             </label>
 
             <p className="helper">
-              Use at least 12 characters with lowercase, uppercase, a number, and a special character.
+              {t('Use at least 12 characters with lowercase, uppercase, a number, and a special character.', 'استخدم 12 حرفًا على الأقل تشمل حرفًا صغيرًا وحرفًا كبيرًا ورقمًا ورمزًا.')}
             </p>
           </>
         ) : (
           <>
             <label>
-              {staff ? 'Staff email' : 'Email or registered phone'}
+              {staff ? 'Staff email' : t('Email or registered phone', 'البريد الإلكتروني أو الهاتف المسجل')}
               <input
                 name="identifier"
                 type={staff ? 'email' : 'text'}
                 autoComplete="username"
                 maxLength={254}
                 required
-                placeholder={staff ? 'name@company.test' : 'Email or +974…'}
+                placeholder={staff ? 'name@company.test' : t('Email or +974…', 'البريد أو ‎+974…')}
               />
             </label>
 
             {loopback && (
-              <label>
+              <label className="check-row">
                 <input
                   type="checkbox"
                   checked={useLocal}
                   disabled={busy}
                   onChange={event => setUseLocal(event.target.checked)}
                 />
-                Show test OTP in this browser
+                {t('Show test code in this browser', 'عرض رمز الاختبار في هذا المتصفح')}
               </label>
             )}
 
             {useLocal && (
               <label>
-                Local recovery key
+                {t('Local recovery key', 'مفتاح الاسترداد المحلي')}
                 <input
                   name="localKey"
                   type="password"
@@ -208,20 +212,20 @@ export function RecoveryForm({ scope, onDone }: {
         {error && <p className="notice error" role="alert">{error}</p>}
 
         <button className="btn btn-primary" disabled={busy}>
-          {busy ? (sent ? 'Saving…' : 'Requesting…')
-            : sent ? 'Save new password'
-            : useLocal ? 'Generate reset OTP'
-            : 'Send reset code'}
+          {busy ? (sent ? t('Saving…', 'جارٍ الحفظ…') : t('Sending…', 'جارٍ الإرسال…'))
+            : sent ? t('Save new password', 'حفظ كلمة المرور الجديدة')
+            : useLocal ? t('Show reset code', 'عرض رمز إعادة التعيين')
+            : t('Send reset code', 'إرسال رمز إعادة التعيين')}
         </button>
       </form>
 
       <div className="auth-links">
         {sent && (
           <button className="text-button" type="button" disabled={busy} onClick={startAgain}>
-            Request another code
+            {t('Request another code', 'طلب رمز آخر')}
           </button>
         )}
-        {!staff && <Link href="/login">Back to sign in</Link>}
+        {!staff && <Link href="/login">{t('Back to sign in', 'العودة لتسجيل الدخول')}</Link>}
       </div>
     </>
   );

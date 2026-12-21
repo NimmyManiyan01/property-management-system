@@ -1,8 +1,18 @@
+'use client';
+
 import Link from 'next/link';
+import { Header } from '@/components/header';
+import { SiteFooter } from '@/components/site-footer';
+import { SitePage } from '@/components/site-page';
+import { useArabic, useText } from '@/lib/language';
 
 export default function NotFound() {
-  return <main className="shell page-section"><div className="panel">
-    <h1>Page not found</h1><p>The requested page is unavailable.</p>
-    <Link href="/" className="btn btn-primary">Back to home</Link>
-  </div></main>;
+  const t = useText();
+  return <>
+    <Header />
+    <main id="main"><SitePage arabic={useArabic()} eyebrow="404" title={t('We can’t find that page', 'تعذر العثور على الصفحة')} lede={t('The link may be old, or the address may have a typo.', 'قد يكون الرابط قديمًا أو العنوان غير صحيح.')}>
+      <div className="site-actions"><Link href="/" className="landing-btn landing-btn-primary">{t('Go to the Home Page', 'الذهاب إلى الصفحة الرئيسية')}</Link></div>
+    </SitePage></main>
+    <SiteFooter />
+  </>;
 }

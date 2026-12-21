@@ -1,9 +1,8 @@
-import Link from 'next/link';
+import type { Metadata } from 'next';
+import { MaintenanceProviderPage } from '@/components/info-pages';
 
-export default function Provider() {
-  return <section className="shell page-section"><div className="panel content-panel">
-    <h1>Be a Maintenance Provider</h1>
-    <p>Vendor applications will open when the Maintenance Provider module is available.</p>
-    <Link href="/" className="btn btn-secondary">Back to home</Link>
-  </div></section>;
+export const metadata: Metadata = { title: 'Maintenance Providers', description: 'Apply to receive maintenance jobs from properties managed on Kaizen.' };
+
+export default function Page() {
+  return <MaintenanceProviderPage />;
 }

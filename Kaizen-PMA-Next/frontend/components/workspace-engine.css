@@ -1,0 +1,62 @@
+/* Slide two: five role cards wired to a Dubai city model. */
+.landing-page .landing-stage .landing-platform:has(.engine) { padding-block: 7rem 4.5rem; background: none; }
+.landing-page .landing-stage .landing-platform:has(.engine)::after { content: none; }
+.engine { position: relative; display: flex; flex-direction: column; justify-content: center; color: #b9c6d3; scroll-margin-top: 6.5rem; }
+.engine h2, .engine p, .engine ol { margin: 0; padding: 0; }
+
+.landing-page .engine-head .landing-eyebrow { margin: 0 0 .8rem; text-transform: uppercase; }
+.landing-page .engine-head h2 { color: #fff; font-size: clamp(1.9rem, 2.7vw, 2.7rem); font-weight: 700; line-height: 1.18; letter-spacing: -.025em; }
+.engine-head h2 span { color: #dcb96f; }
+.engine-head > p:last-child { margin-block-start: .8rem; font-size: 1.05rem; line-height: 1.55; }
+
+/* City */
+.engine-scene { position: relative; width: 100%; aspect-ratio: 744 / 602; }
+.engine-scene > img { display: block; width: 100%; height: 100%; }
+.engine-tag { position: absolute; padding: .34rem .7rem; color: #f0f4f8; background: #17283d; border: 1px solid rgb(168 192 216 / 30%); border-radius: .5rem; font-size: .78rem; font-weight: 600; line-height: 1.35; white-space: nowrap; box-shadow: 0 8px 18px rgb(2 7 14 / 34%); }
+.engine-tag::after { position: absolute; inset-block-start: 100%; inset-inline-start: calc(50% - .35rem); border: .35rem solid transparent; border-block-start-color: #17283d; border-block-end: 0; content: ''; }
+.engine-tag.is-marina { inset-block-end: 56%; inset-inline-start: 12%; }
+.engine-tag.is-downtown { inset-block-end: 70%; inset-inline-start: 48.5%; }
+.engine-tag.is-palm { inset-block-end: 70.5%; inset-inline-start: 75%; }
+.engine-explorer { position: absolute; inset-block-start: 88%; inset-inline-start: 50.6%; display: flex; align-items: center; justify-content: center; gap: .6rem; padding: .7rem 1.5rem; white-space: nowrap; transform: translateX(-50%); color: #17202b; background: linear-gradient(180deg, #e6c982, #cda85f); border-radius: .7rem; box-shadow: 0 10px 26px rgb(2 7 14 / 45%); font-size: 1.02rem; font-weight: 700; text-decoration: none; }
+.engine-explorer:hover { background: linear-gradient(180deg, #f0d694, #d8b46b); }
+html[dir="rtl"] .engine-explorer { transform: translateX(50%); }
+html[dir="rtl"] .engine a > svg { transform: scaleX(-1); }
+
+/* Lines */
+.engine-lines { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.engine-lines path { fill: none; stroke: rgb(223 189 120 / 70%); stroke-width: 1.5; }
+.engine-lines .engine-pulse { stroke: #fff3cf; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 7 93; animation: engine-pulse 5s linear infinite; }
+.engine-lines circle { fill: #f3dc9c; stroke: rgb(223 189 120 / 35%); stroke-width: 4; }
+@keyframes engine-pulse { from { stroke-dashoffset: 107; } to { stroke-dashoffset: 7; } }
+
+/* Role cards */
+.engine-cards { display: grid; gap: .8rem; list-style: none; }
+.engine-card a { display: flex; align-items: center; gap: 1rem; height: 100%; box-sizing: border-box; padding: .8rem 1.1rem; color: #b9c6d3; background: linear-gradient(160deg, #1a2b40, #101d30); border: 1px solid rgb(168 192 216 / 22%); border-radius: .8rem; text-decoration: none; transition: border-color .2s ease, background .2s ease; }
+.engine-card a:hover { background: linear-gradient(160deg, #20344c, #14243a); border-color: rgb(215 181 114 / 70%); }
+.engine-icon { display: grid; flex: none; place-items: center; width: 2.5rem; height: 2.5rem; color: #ecd08e; background: rgb(215 181 114 / 12%); border-radius: .6rem; }
+.engine-card-text { flex: 1; min-width: 0; font-size: .92rem; line-height: 1.4; }
+.engine-card-text strong { display: block; color: #f5f7fa; font-size: 1.06rem; font-weight: 650; }
+.engine-arrow { flex: none; color: #dcb96f; }
+.engine a:focus-visible { outline: 2px solid #f0d694; outline-offset: 3px; }
+
+@media (min-width: 1180px) {
+  .engine { min-height: calc(var(--page-width) * .415); }
+  .engine-head { width: 42%; margin-block-end: 1.75rem; }
+  .engine-cards { width: 33%; }
+  .engine-scene { position: absolute; inset-block-end: 0; inset-inline-start: 47%; width: 52%; }
+}
+@media (max-width: 1179px) {
+  .engine { gap: 1.75rem; }
+  .engine-lines { display: none; }
+  .engine-scene { max-width: 46rem; margin-inline: auto; }
+  .engine-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .engine-card:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 780px) {
+  .landing-page .landing-stage .landing-platform:has(.engine) { padding-block: 6.5rem 3.5rem; }
+  .engine-cards { grid-template-columns: minmax(0, 1fr); }
+  .engine-tag { padding: .2rem .45rem; font-size: .7rem; }
+  .engine-tag.is-downtown { inset-inline-start: 43.5%; }
+  .engine-explorer { inset-block-start: 86%; padding: .6rem 1.25rem; font-size: .92rem; }
+}
+@media (prefers-reduced-motion: reduce) { .engine-pulse { display: none; } }

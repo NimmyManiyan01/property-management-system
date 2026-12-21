@@ -1,3 +1,6 @@
+@import "tailwindcss/theme.css";
+@import "tailwindcss/utilities.css";
+
 :root {
   --navy: #102741;
   --navy-dark: #0b1c30;
@@ -41,6 +44,9 @@ p { margin: 0 0 1rem; }
 .wordmark-mark { display: inline-grid; place-items: center; width: 2.15rem; height: 2.15rem; margin-right: .23rem; background: var(--navy); color: #fff; border: 1px solid var(--gold); border-radius: .55rem; }
 .wordmark > span:last-child:not(.wordmark-mark) { color: var(--gold-dark); font-weight: 650; }
 .menu-toggle { display: none; background: none; border: 1px solid var(--line); border-radius: .45rem; padding: .5rem; color: var(--navy); }
+.site-header-home { position: absolute; width: 100%; background: rgb(11 17 26 / 76%); border-bottom-color: rgb(245 247 250 / 12%); backdrop-filter: blur(16px); }
+.site-header-home .wordmark, .site-header-home .main-nav a, .site-header-home .nav-actions > a:not(.btn), .site-header-home .text-button { color: #f5f7fa; }
+.site-header-home .wordmark-mark { background: #f5f7fa; color: #0b111a; }.site-header-home .wordmark > span:last-child:not(.wordmark-mark) { color: #d4af77; }.site-header-home .main-nav a:hover, .site-header-home .nav-actions > a:not(.btn):hover { color: #d4af77; }.site-header-home .btn-nav { color: #17212b; background: #d4af77; }.site-header-home .menu-toggle { color: #f5f7fa; border-color: rgb(245 247 250 / 24%); }.language-control { border: 0; padding: 0; color: #b6c3cf; background: transparent; font-size: .91rem; cursor: pointer; }.language-control span { margin-inline: .2rem; color: #d4af77; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; width: fit-content; min-height: 2.75rem; padding: .58rem 1rem; border: 1px solid transparent; border-radius: .55rem; font-weight: 680; text-decoration: none; text-align: center; transition: background .18s ease, border-color .18s ease; }
 .btn-primary, .btn-nav { background: var(--navy); color: white; }

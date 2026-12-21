@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import type { Auth } from 'firebase/auth';
 import { messageOf, request } from '@/lib/api';
+import { useText } from '@/lib/language';
 
 const config = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -41,9 +42,10 @@ const providers = [
 
 export function SocialButtons({ mode, onSuccess }: { mode: 'signin' | 'signup'; onSuccess: () => void }) {
   const configured = Boolean(config.apiKey && config.authDomain && config.projectId && config.appId);
+  const t = useText();
   const [firebase, setFirebase] = useState<Firebase>();
   const [busy, setBusy] = useState(false);
-  const [status, setStatus] = useState(configured ? '' : 'Configure your Firebase Web app to enable Google and Apple.');
+  const [status, setStatus] = useState('');
 
   useEffect(() => {
     if (!configured) return;
@@ -84,6 +86,9 @@ export function SocialButtons({ mode, onSuccess }: { mode: 'signin' | 'signup'; 
     if (signedIn) onSuccess();
   }
 
+  // Without Firebase settings these buttons cannot work, so visitors are not shown them.
+  if (!configured) return null;
+
   return <>
     <div className="social-buttons">
       {providers.map((provider) => <button type="button" className="btn btn-secondary" key={provider.id}
@@ -91,10 +96,10 @@ export function SocialButtons({ mode, onSuccess }: { mode: 'signin' | 'signup'; 
         {/* These are provider marks rather than content photos. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={provider.icon} alt="" width="19" height="19" />
-        {mode === 'signup' ? 'Sign up' : 'Sign in'} with {provider.name}
+        {mode === 'signup' ? t(`Sign up with ${provider.name}`, `التسجيل عبر ${provider.name}`) : t(`Sign in with ${provider.name}`, `الدخول عبر ${provider.name}`)}
       </button>)}
     </div>
     {status && <p role="status" className="helper">{status}</p>}
-    <div className="divider"><span>or</span></div>
+    <div className="divider"><span>{t('or', 'أو')}</span></div>
   </>;
 }

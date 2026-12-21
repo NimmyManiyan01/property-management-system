@@ -1,0 +1,144 @@
+/* One content width, section rhythm and heading scale for the whole landing page. */
+.landing-page, body:has(.landing-page) .footer { --page-width: min(calc(100% - 4rem), 102rem); }
+.landing-page .landing-shell,
+.landing-page .operations-shell,
+.landing-page .sig-shell,
+.landing-page .landing-stage .metrics-panel,
+body:has(.landing-page) .footer .footer-inner { width: var(--page-width); max-width: none; margin-inline: auto; }
+
+.landing-page > .landing-section,
+.landing-page > .landing-cta { padding-block: clamp(3.5rem, 5vw, 5.25rem); }
+
+.landing-page .section-intro h2,
+.landing-page .operations-intro h2,
+.landing-page .sig-head h2,
+.landing-page .capabilities-section h2,
+.landing-page .center-intro h2,
+.landing-page .governance-grid > div:not(.demo-panel) h2,
+.landing-page .landing-cta h2 { font-size: clamp(1.9rem, 3vw, 3.1rem); font-weight: 700; line-height: 1.14; letter-spacing: -.03em; text-wrap: balance; }
+.landing-page .landing-eyebrow,
+.landing-page .operations-eyebrow { margin: 0 0 .9rem; color: #d7b572; font-size: .78rem; font-weight: 700; letter-spacing: .13em; line-height: 1.4; }
+.landing-page .demo-panel .landing-eyebrow { margin: 0; color: #7a5a1c; }
+.landing-page .center-intro,
+.landing-page .operations-intro,
+.landing-page .sig-head { max-width: 60rem; margin: 0 auto 2.75rem; text-align: center; }
+.landing-page .center-intro > p:last-child,
+.landing-page .operations-intro > p:last-child,
+.landing-page .sig-head p { max-width: 46rem; margin: .9rem auto 0; font-size: 1.05rem; line-height: 1.6; }
+.landing-page .operations-intro > p:last-child { color: #b3c0cb; }
+
+/* Slide two: compact cards, icon beside the title. */
+.landing-page .landing-stage .landing-platform .workspace-grid { grid-template-rows: none; grid-auto-rows: 1fr; min-height: 0; gap: 1rem; }
+.landing-page .landing-stage .landing-platform .workspace-card { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr auto; align-items: center; gap: .6rem .75rem; height: auto; min-height: 0; padding: 1rem 1.15rem; background: linear-gradient(160deg, rgb(20 37 57 / 92%), rgb(10 21 36 / 94%)); backdrop-filter: none; }
+.landing-page .landing-stage .landing-platform .workspace-explorer-card { background: linear-gradient(150deg, rgb(26 56 86 / 96%), rgb(10 24 42 / 96%)); }
+.landing-page .landing-stage .landing-platform .workspace-card::after { content: none; }
+.landing-page .landing-stage .landing-platform .workspace-icon { width: 2.2rem; height: 2.2rem; margin: 0; }
+.landing-page .landing-stage .landing-platform .workspace-icon svg { width: 1.1rem; height: 1.1rem; }
+.landing-page .landing-stage .landing-platform .workspace-card h3 { margin: 0; padding-inline-end: 1.6rem; font-size: 1.05rem; line-height: 1.25; }
+.landing-page .landing-stage .landing-platform .workspace-explorer-card h3 { padding-inline-end: 0; }
+.landing-page .landing-stage .landing-platform .workspace-card p { grid-column: 1 / -1; align-self: start; margin: 0; font-size: .88rem; line-height: 1.5; }
+.landing-page .landing-stage .landing-platform .workspace-card > a { grid-column: 1 / -1; justify-self: start; width: auto; margin: 0; }
+.landing-page .landing-stage .landing-platform .workspace-explorer-launch { min-height: 0; padding: .35rem .75rem; font-size: .82rem !important; }
+@media (min-width: 1281px) {
+  .landing-page .landing-stage .platform-status { inset-block-start: 0; width: 29rem; }
+}
+
+/* Slide three: keep the artwork inside the column so it meets the page margin. */
+.landing-page .operations-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+.landing-page .operations-apartment { min-height: 0; }
+.landing-page .operations-apartment img { width: 100%; }
+
+.landing-page .capabilities-grid,
+.landing-page .governance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 5rem); }
+.landing-page .landing-text-link { margin-block-start: 1.25rem; }
+.landing-page .plans-grid { gap: 1.25rem; }
+.landing-page .plan-card ul { display: flex; flex: 1; flex-direction: column; justify-content: flex-start; gap: .8rem; }
+.landing-page .plan-card h3 { font-size: clamp(1.6rem, 2.1vw, 2.2rem); white-space: nowrap; }
+.landing-page .plan-card .landing-btn { width: 100%; margin-top: 1.5rem; }
+.landing-page .landing-cta { align-items: center; }
+.landing-page .landing-cta h2 { max-width: 20ch; margin: 0; }
+
+@media (max-width: 900px) {
+  .landing-page .operations-layout,
+  .landing-page .capabilities-grid,
+  .landing-page .governance-grid { grid-template-columns: minmax(0, 1fr); }
+  .landing-page .operations-apartment img { max-width: 40rem; margin-inline: auto; }
+}
+@media (max-width: 780px) {
+  .landing-page, body:has(.landing-page) .footer { --page-width: calc(100% - 2rem); }
+  .landing-page .center-intro, .landing-page .operations-intro, .landing-page .sig-head { margin-block-end: 2rem; }
+  .landing-page .landing-stage .landing-platform .workspace-grid { grid-auto-rows: auto; gap: .8rem; }
+  .landing-page .landing-cta { align-items: stretch; }
+}
+@media (max-width: 560px) {
+  .landing-page .operations-feature { min-height: 0; }
+}
+
+/* Demo request form */
+.landing-page .demo-form { position: relative; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1rem; scroll-margin-top: 6rem; }
+.landing-page .demo-form > h2,
+.landing-page .demo-form > .landing-btn,
+.landing-page .demo-form > .demo-status { grid-column: 1 / -1; }
+.landing-page .demo-form > h2 { margin: 0; }
+.landing-page .demo-form input:not(.demo-trap),
+.landing-page .demo-form select { width: 100%; height: 2.75rem; padding: .5rem .75rem; color: #10233c; background: #fff; border: 1px solid #8496a8; border-radius: .5rem; font: inherit; font-size: .95rem; font-weight: 400; }
+html[dir="rtl"] .landing-page .demo-form input[dir="ltr"] { text-align: right; }
+.landing-page .demo-form .demo-trap { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); }
+.landing-page .demo-form .demo-status { min-height: 1.4rem; margin: 0; font-size: .9rem; font-weight: 600; }
+.landing-page .demo-form .demo-status.is-success { color: #1c6844; }
+.landing-page .demo-form .demo-status.is-error { color: #a92015; }
+@media (max-width: 560px) {
+  .landing-page .demo-form { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Black to dark blue fade over the reading side of the skyline on slides one and two. */
+.landing-backdrop::after {
+  background:
+    linear-gradient(90deg, rgb(2 5 12 / 97%) 0%, rgb(3 10 24 / 91%) 22%, rgb(5 18 42 / 70%) 40%, rgb(6 22 52 / 32%) 58%, transparent 76%),
+    linear-gradient(180deg, rgb(2 6 14 / 40%) 0%, transparent 30%, transparent 68%, rgb(2 6 14 / 50%) 100%);
+}
+@media (max-width: 780px) {
+  .landing-backdrop::after { background: linear-gradient(180deg, rgb(2 6 14 / 74%) 0%, rgb(4 14 32 / 74%) 70%, rgb(2 7 16 / 86%) 100%); }
+}
+
+/* Slide two breathing room: space goes between blocks, so the cards stay compact. */
+.landing-page .landing-stage .landing-platform { padding-block: 8.5rem 10rem; }
+.landing-page .landing-stage .landing-platform .landing-eyebrow { margin-block-end: 1.25rem; }
+.landing-page .landing-stage .landing-platform .section-intro { margin-block-end: 3.5rem; }
+.landing-page .landing-stage .landing-platform .section-intro h2 { margin: 0; font-size: clamp(1.9rem, 2.7vw, 2.8rem); line-height: 1.2; }
+.landing-page .landing-stage .landing-platform .section-intro > p:last-child { margin-block-start: 1.1rem; }
+.landing-page .landing-stage .landing-platform .workspace-grid { gap: 2rem; }
+.landing-page .landing-stage .landing-platform .workspace-card { gap: .85rem .85rem; padding: 1.4rem 1.5rem; }
+.landing-page .landing-stage .landing-platform .workspace-card p { line-height: 1.6; }
+.landing-page .landing-stage .landing-platform .workspace-index { inset-block-start: 1.4rem; inset-inline-end: 1.5rem; }
+@media (min-width: 781px) and (max-width: 1280px) {
+  .landing-page .landing-stage .landing-platform .section-intro { margin-block-end: 2rem; }
+  .landing-page .landing-stage .landing-platform .platform-status { margin-block-end: 2rem; }
+  .landing-page .landing-stage .landing-platform .workspace-grid { gap: 1.25rem; }
+}
+@media (max-width: 780px) {
+  .landing-page .landing-stage .landing-platform { padding-block: 7rem 8rem; }
+  .landing-page .landing-stage .landing-platform .section-intro { margin-block-end: 2rem; }
+  .landing-page .landing-stage .landing-platform .platform-status { margin-block-end: 1.5rem; }
+  .landing-page .landing-stage .landing-platform .workspace-grid { gap: 1.1rem; }
+}
+
+/* One heading size for every slide, and one for the two question lists that sit beside a form. */
+.landing-page :is(.engine-head, .insight-head, .sig-head, .pricing-stage .center-intro) h2 { font-size: clamp(1.9rem, 2.9vw, 2.85rem); line-height: 1.18; letter-spacing: -.025em; }
+.landing-page .pricing-stage .governance-grid > div:not(.demo-panel) h2,
+.landing-page #faq-title { margin: 0 0 1.25rem; font-size: clamp(1.6rem, 2.2vw, 2.1rem); line-height: 1.2; letter-spacing: -.02em; }
+.landing-page :is(.pricing-stage details, .faq-list details) summary { padding-block: 1rem; font-size: 1.05rem; font-weight: 600; line-height: 1.45; }
+.landing-page :is(.pricing-stage details, .faq-list details) p { color: #c0ccd7; font-size: 1rem; line-height: 1.65; }
+html[dir="rtl"] .landing-page :is(h2, h3, summary, .landing-eyebrow) { letter-spacing: 0; }
+html[dir="rtl"] .landing-page h2 { line-height: 1.35; }
+
+/* Chosen plan, carried over from the pricing cards. */
+.landing-page .demo-form > :is(.demo-choice, .enquiry-note) { grid-column: 1 / -1; }
+.landing-page .demo-choice { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin: 0; padding: .45rem .5rem .45rem .8rem; color: #e3eaf1; background: rgb(215 181 114 / 12%); border: 1px solid rgb(215 181 114 / 50%); border-radius: .5rem; font-size: .88rem; line-height: 1.45; }
+html[dir="rtl"] .landing-page .demo-choice { padding: .45rem .8rem .45rem .5rem; }
+.landing-page .demo-choice strong { color: #ecd08e; }
+.landing-page .demo-choice button { display: grid; flex: none; place-items: center; width: 1.75rem; height: 1.75rem; padding: 0; color: #e3eaf1; background: none; border: 0; border-radius: .35rem; }
+.landing-page .demo-choice button:hover { background: rgb(255 255 255 / 10%); }
+.landing-page #portfolio { scroll-margin-top: 1.5rem; }
+.site-header-home .main-nav a { padding-block: .35rem; }
+.site-header-home .language-switcher .language-control { min-height: 1.75rem; }

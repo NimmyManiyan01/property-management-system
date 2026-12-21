@@ -1,0 +1,26 @@
+/* Closing part of the landing page: questions beside the property form. */
+.landing-page > .faq-section { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; gap: 6.4%; width: min(calc(var(--page-width) / 1.2), 74rem); margin-inline: auto; scroll-margin-top: 4rem; }
+.landing-page #faq-title { margin: 0 0 2rem; color: #f5f7fa; font-size: clamp(1.9rem, 3vw, 2.75rem); font-weight: 700; line-height: 1.15; letter-spacing: -.025em; text-align: start; }
+.landing-page .faq-list { border-block-start: 1px solid rgb(160 183 202 / 30%); }
+.landing-page .faq-list details { border-block-end: 1px solid rgb(160 183 202 / 30%); }
+.landing-page .faq-list summary { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; padding: 1.25rem 0; color: #f0f4f8; font-size: 1.1rem; font-weight: 600; line-height: 1.4; list-style: none; cursor: pointer; }
+.landing-page .faq-list summary::-webkit-details-marker { display: none; }
+.landing-page .faq-list summary:hover { color: #ecd08e; }
+.landing-page .faq-list summary:focus-visible { outline: 2px solid #f0d694; outline-offset: 3px; border-radius: .3rem; }
+.landing-page .faq-list summary svg { flex: none; color: #dfbd78; transition: transform .2s ease; }
+.landing-page .faq-list details[open] summary svg { transform: rotate(45deg); }
+.landing-page .faq-list p { max-width: 50rem; margin: 0; padding: 0 2.5rem 1.5rem 0; color: #c0ccd7; font-size: 1rem; line-height: 1.65; }
+html[dir="rtl"] .landing-page .faq-list p { padding: 0 0 1.5rem 2.5rem; }
+
+
+/* Same columns as the governance section above, so both cards share their edges. */
+@media (min-width: 1001px) and (max-width: 1279px) {
+  .landing-page > .faq-section { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 3rem; width: var(--page-width); }
+}
+@media (max-width: 1000px) {
+  .landing-page > .faq-section { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; width: var(--page-width); }
+}
+@media (max-width: 780px) {
+  .landing-page > .faq-section { width: calc(100% - 2rem); }
+  .landing-page #faq-title { margin-block-end: 1.5rem; }
+}

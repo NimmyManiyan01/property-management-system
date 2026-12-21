@@ -17,6 +17,8 @@ export class ApiError extends Error {
   }
 }
 
+const unavailable = 'Kaizen accounts are not available right now. Please try again shortly.';
+
 type Options = {
   method?: 'GET' | 'POST';
   body?: object;
@@ -71,8 +73,10 @@ export async function request<T>(path: string, options: Options = {}): Promise<T
       403: 'This action requires an authorized session.',
       404: 'Page not found.',
       429: 'Too many requests. Wait a moment before trying again.',
-      502: 'Kaizen API is unavailable. Check Spring Boot and the gateway.',
     };
+
+    // The gateway's own wording here is meant for developers, not visitors.
+    if (response.status >= 502 && response.status <= 504) throw new ApiError(response.status, unavailable);
 
     throw new ApiError(
       response.status,
@@ -107,8 +111,21 @@ export async function currentAccount(): Promise<Account | null> {
   }
 }
 
-export function messageOf(error: unknown): string {
-  return error instanceof Error ? error.message : 'Something went wrong. Try again.';
+/** Arabic for the messages this app writes itself. Anything else gets the general sentence. */
+const arabicMessages: Record<string, string> = {
+  [unavailable]: 'حسابات كايزن غير متاحة حاليًا. حاول مرة أخرى بعد قليل.',
+  'Sign in is required, or the credentials were incorrect.': 'تسجيل الدخول مطلوب، أو أن البيانات غير صحيحة.',
+  'Too many requests. Wait a moment before trying again.': 'طلبات كثيرة. انتظر قليلًا ثم حاول مرة أخرى.',
+  'Passwords do not match.': 'كلمتا المرور غير متطابقتين.',
+  'Use at least 12 characters with lowercase, uppercase, a number, and a special character.': 'استخدم 12 حرفًا على الأقل تشمل حرفًا صغيرًا وحرفًا كبيرًا ورقمًا ورمزًا.',
+  'Enter the six-digit OTP.': 'أدخل الرمز المكوّن من ستة أرقام.',
+  'Paste the complete code from the email.': 'الصق الرمز الكامل من البريد الإلكتروني.',
+  'Enter your registered email or phone.': 'أدخل بريدك الإلكتروني أو هاتفك المسجل.',
+};
+
+export function messageOf(error: unknown, arabic = false): string {
+  const message = error instanceof Error ? error.message : 'Something went wrong. Try again.';
+  return arabic ? arabicMessages[message] ?? 'تعذر إكمال الطلب. تحقق من البيانات وحاول مرة أخرى.' : message;
 }
 
 export function checkPassword(password: string, confirmation: string): void {

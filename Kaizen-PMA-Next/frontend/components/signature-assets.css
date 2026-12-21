@@ -1,0 +1,111 @@
+/* Signature Assets: isometric Dubai map beside six property cards. */
+.sig-shell {
+  --sig-line: rgb(150 178 196 / 26%);
+  --sig-panel: rgb(29 41 53 / 88%);
+  --sig-muted: #a9b7c3;
+  position: relative;
+  width: min(calc(100% - 4rem), 102rem);
+  margin-inline: auto;
+  color: #eef4f8;
+}
+.sig-shell ul { margin: 0; padding: 0; list-style: none; }
+
+.landing-page .sig-head { max-width: 46rem; margin: 0 auto clamp(1.75rem, 3vw, 3rem); text-align: center; }
+.landing-page .sig-head h2 { margin: 0 0 .9rem; color: #fff; font-size: clamp(2rem, 3.1vw, 3.3rem); line-height: 1.1; letter-spacing: -.025em; }
+.landing-page .sig-head p { margin: 0; color: #b3c0cb; font-size: clamp(1rem, 1.25vw, 1.3rem); line-height: 1.5; }
+
+.sig-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2rem; }
+.sig-layout.is-list { grid-template-columns: minmax(0, 1fr); }
+
+/* Turning 3D map: it always fits its own column, clear of the cards. */
+.sig-map { position: relative; min-width: 0; }
+.map-3d { position: relative; }
+.map-3d::before { content: ''; position: absolute; inset: 4% 0; background: radial-gradient(ellipse at center, rgb(120 130 140 / 18%), transparent 66%); }
+.map-view { position: relative; aspect-ratio: 1400 / 960; }
+.map-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.map-view canvas:active { cursor: grabbing; }
+.map-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.is-ready .map-still { display: none; }
+.map-label { position: absolute; top: 0; left: 0; padding: .22rem .55rem; color: #f0f4f8; background: rgb(17 32 50 / 92%); border: 1px solid rgb(215 181 114 / 55%); border-radius: .4rem; font-size: clamp(.76rem, .86vw, .9rem); font-family: inherit; font-weight: 600; line-height: 1.3; white-space: nowrap; visibility: hidden; cursor: pointer; will-change: transform; }
+.map-label::after { content: ''; position: absolute; top: 100%; left: 50%; width: 1px; height: var(--lift, 0); background: #f3cf86; }
+.is-ready .map-label { visibility: visible; }
+.map-label:hover, .map-label:focus-visible { border-color: #f0d694; }
+.map-label[aria-pressed="true"] { color: #1b1a16; background: #e3c27c; border-color: #f3dc9c; }
+.map-pause { position: absolute; inset-block-end: .25rem; inset-inline-end: .25rem; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; color: #ecd08e; background: rgb(23 40 61 / 80%); border: 1px solid rgb(215 181 114 / 35%); border-radius: 50%; opacity: .7; transition: opacity .2s ease; }
+.map-pause[hidden] { display: none; }
+.map-pause:is(:hover, :focus-visible) { opacity: 1; }
+.map-pause svg { width: .9rem; height: .9rem; }
+
+.sig-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: .8rem .2rem; border: 1px solid var(--sig-line); border-radius: .7rem; background: #17283d; }
+.sig-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; height: 100%; padding-inline: .5rem; text-align: center; }
+.sig-stats > div + div { border-inline-start: 1px solid var(--sig-line); }
+.sig-stats dd { margin: 0; color: #fff; font-size: clamp(1.1rem, 1.6vw, 1.8rem); font-weight: 750; line-height: 1.2; }
+.sig-stats dt { color: var(--sig-muted); font-size: clamp(.8rem, .88vw, .95rem); line-height: 1.3; }
+
+.sig-panel { position: relative; z-index: 1; min-width: 0; }
+.sig-toolbar { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: space-between; gap: .6rem; margin-block-end: 1.1rem; }
+.sig-filter, .sig-view { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; padding: .45rem .6rem; border: 1px solid var(--sig-line); border-radius: .65rem; background: var(--sig-panel); font-size: clamp(.84rem, .88vw, 1rem); }
+.sig-filter > span { margin-inline-end: .2rem; color: var(--sig-muted); }
+.sig-filter button { min-height: 1.75rem; padding: .15rem .55rem; border: 1px solid var(--sig-line); border-radius: .4rem; color: #e6edf2; background: rgb(255 255 255 / 4%); transition: background .18s ease, border-color .18s ease; }
+.sig-filter button:hover { border-color: rgb(215 181 114 / 70%); }
+.sig-filter button[aria-pressed="true"] { border-color: #e3c27c; color: #1b1a16; background: #e3c27c; font-weight: 650; }
+.sig-view button { min-height: 1.75rem; padding: 0 .15rem; border: 0; color: var(--sig-muted); background: none; }
+.sig-view button:hover, .sig-view button[aria-pressed="true"] { color: #fff; }
+.sig-view button[aria-pressed="true"] { font-weight: 650; }
+.sig-shell button:focus-visible { outline-color: #f0d694; }
+
+/* Row gap leaves room for the buildings that rise out of each card. */
+.sig-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(3.4rem, 4.8vw, 5.6rem) clamp(.7rem, 1.25vw, 1.4rem); padding-block-start: clamp(2.6rem, 3.6vw, 4.2rem) !important; }
+.sig-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--sig-line); border-radius: .75rem; background: linear-gradient(160deg, rgb(48 63 75 / 90%), rgb(25 33 44 / 94%) 55%); box-shadow: 0 14px 30px rgb(0 0 0 / 26%); transition: border-color .2s ease; }
+.sig-card:hover { border-color: rgb(215 181 114 / 60%); }
+.sig-card { position: relative; }
+.sig-info h3 a { color: inherit; text-decoration: none; }
+.sig-info h3 a::after { position: absolute; inset: 0; z-index: 1; border-radius: .75rem; content: ''; }
+.sig-info h3 a:focus-visible { outline: 0; }
+.sig-info h3 a:focus-visible::after { outline: 2px solid #f0d694; outline-offset: 3px; }
+.sig-stage { position: relative; aspect-ratio: 374 / 147; border-block-end: 1px solid var(--sig-line); }
+.sig-stage img { position: absolute; bottom: 7%; left: 50%; width: 56%; height: auto; transform: translateX(-50%); filter: drop-shadow(0 10px 10px rgb(0 0 0 / 38%)); transition: transform .3s ease; }
+.sig-card:hover .sig-stage img { transform: translateX(-50%) translateY(-4px); }
+.sig-palm-jumeirah .sig-stage img { width: 74%; }
+.sig-dubai-hills .sig-stage img { width: 78%; }
+.sig-jbr .sig-stage img { width: 66%; }
+
+.sig-info { display: flex; flex: 1; flex-direction: column; padding: .65rem .75rem .75rem; }
+.sig-code { margin: 0; color: var(--sig-muted); font-size: clamp(.8rem, .82vw, .95rem); line-height: 1.4; }
+[dir="rtl"] .sig-code { text-align: right; }
+.landing-page .sig-info h3 { margin: 0 0 .4rem; color: #fff; font-size: clamp(.98rem, 1.04vw, 1.2rem); line-height: 1.25; letter-spacing: -.01em; }
+.sig-details { display: flex; flex: 1; align-items: flex-end; justify-content: space-between; gap: .4rem; }
+.sig-details ul { display: grid; gap: .25rem; min-width: 0; align-self: flex-start; }
+.sig-details li { display: flex; align-items: flex-start; gap: .35rem; color: #d3dde4; font-size: clamp(.84rem, .88vw, 1rem); line-height: 1.35; }
+.sig-details li svg { flex: none; width: 1em; height: 1em; margin-block-start: .17em; color: #9babb7; }
+.sig-details .sig-occupied svg { color: #43d17c; }
+.sig-photo { flex: none; width: clamp(3.4rem, 4.2vw, 5.4rem); height: auto; aspect-ratio: 107 / 80; border-radius: .45rem; object-fit: cover; }
+
+/* List view: one full-width row per property. */
+.is-list .sig-grid { grid-template-columns: minmax(0, 1fr); gap: .7rem; padding-block-start: 1rem !important; }
+.is-list .sig-card { flex-direction: row; align-items: stretch; }
+.is-list .sig-stage { flex: none; width: clamp(6.5rem, 12vw, 10rem); aspect-ratio: auto; min-height: 6.5rem; border-block-end: 0; border-inline-end: 1px solid var(--sig-line); }
+.is-list .sig-stage img { inset: .4rem; width: calc(100% - .8rem); height: calc(100% - .8rem); object-fit: contain; transform: none; }
+
+/* Hold the full two-row height so filtering does not shift the map or the page. */
+@media (min-width: 1101px) { .is-map .sig-panel { min-height: min(43vw, 50rem); } }
+@media (max-width: 1100px) {
+  .sig-grid { row-gap: 9.5vw; padding-block-start: 10vw !important; }
+  .sig-layout { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .sig-map { width: 100%; max-width: 46rem; margin-inline: auto; }
+}
+@media (max-width: 780px) {
+  .sig-shell { width: calc(100% - 2rem); }
+  .sig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem .7rem; padding-block-start: 4.2rem !important; }
+}
+@media (max-width: 560px) {
+  .map-view { aspect-ratio: 1 / .86; }
+  .map-label { padding: .15rem .4rem; font-size: .7rem; }
+  .sig-filter button, .sig-view button { min-height: 2.25rem; }
+  .sig-info { padding: .6rem; }
+  .sig-photo { width: 2.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sig-stage img, .sig-card, .sig-filter button { transition: none; }
+  .sig-card:hover .sig-stage img { transform: translateX(-50%); }
+}

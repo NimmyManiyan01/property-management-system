@@ -1,0 +1,44 @@
+/* Slide three: what the platform tracks, beside a cutaway home. */
+.landing-page > #capabilities.insight { box-sizing: border-box; width: var(--page-width); margin-inline: auto; padding-block: 6.25rem 3.25rem; scroll-margin-top: 0; background: none; }
+.insight-head { margin-block-end: 1.25rem; text-align: center; }
+.insight-eyebrow { margin: 0 0 .6rem; color: #d7b572; font-size: .78rem; font-weight: 700; letter-spacing: .13em; line-height: 1.4; text-transform: uppercase; }
+html[dir="rtl"] .insight-eyebrow { font-size: .9rem; letter-spacing: 0; }
+.landing-page .insight-head h2 { max-width: none; margin: 0; color: #f5f7fa; font-size: clamp(1.9rem, 3vw, 2.9rem); font-weight: 700; line-height: 1.2; letter-spacing: -.025em; text-wrap: balance; }
+html[dir="rtl"] .landing-page .insight-head h2 { letter-spacing: 0; }
+.landing-page .insight-head h2 span { color: #dcb96f; }
+.insight-head > p:last-child { margin: .6rem 0 0; color: #c0ccd7; font-size: 1.05rem; line-height: 1.55; }
+
+.insight-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); align-items: center; gap: clamp(1.5rem, 2.6vw, 3rem); }
+
+/* Pin positions follow the picture, so they use physical sides in both languages. */
+.insight-home { position: relative; margin: 0; container-type: inline-size; }
+.insight-home img { display: block; width: 100%; height: auto; filter: brightness(.93) drop-shadow(0 22px 26px rgb(1 5 12 / 55%)); }
+.insight-pin { position: absolute; display: flex; align-items: center; gap: .45em; box-sizing: border-box; min-height: 6.5cqw; padding: 0 .8em; color: #f0f4f8; background: #17283d; border: 1px solid rgb(215 181 114 / 55%); border-radius: .55rem; font-size: clamp(.68rem, 1.95cqw, .95rem); font-weight: 600; line-height: 1.2; white-space: nowrap; box-shadow: 0 8px 18px rgb(2 7 14 / 34%); }
+.insight-pin svg { flex: none; width: 1.3em; height: 1.3em; color: #ecd08e; }
+.insight-pin.is-ac { top: 16.2%; right: 74.4%; min-width: 13.5cqw; }
+.insight-pin.is-meter { top: 8.2%; left: 58.8%; min-width: 14cqw; }
+.insight-pin.is-passport { top: 71.4%; left: 13.5%; min-width: 19cqw; }
+.insight-pin.is-inspection { top: 55.9%; right: 6%; min-width: 23.4cqw; justify-content: center; }
+
+.insight-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin: 0; padding: 0; list-style: none; }
+.insight-cards li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .9rem; align-content: start; box-sizing: border-box; padding: 1.05rem 1.1rem; background: linear-gradient(160deg, #1a2b40, #101d30); border: 1px solid rgb(168 192 216 / 22%); border-radius: .8rem; transition: border-color .2s ease, background-color .2s ease; }
+.insight-cards li:hover { border-color: rgb(215 181 114 / 60%); }
+.insight-icon { display: grid; grid-row: span 2; place-items: center; align-self: start; width: 2.6rem; height: 2.6rem; color: #ecd08e; background: rgb(215 181 114 / 12%); border-radius: .6rem; }
+.landing-page .insight-cards h3 { margin: 0; color: #f5f7fa; font-size: 1.05rem; font-weight: 650; line-height: 1.35; letter-spacing: -.005em; }
+.landing-page .insight-cards p { margin: .3rem 0 0; color: #b9c6d3; font-size: .92rem; line-height: 1.5; }
+
+.insight-ledgers { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 2rem; margin: 1.75rem 0 0; padding: 0; color: #c0ccd7; font-size: .92rem; list-style: none; }
+.insight-ledgers li { display: flex; align-items: center; gap: .55rem; }
+.insight-ledgers li::before { width: .4rem; height: .4rem; background: #dcb96f; border-radius: 50%; content: ''; }
+
+@media (max-width: 1279px) and (min-width: 1001px) {
+  .insight-cards li { padding: .85rem; column-gap: .7rem; }
+}
+@media (max-width: 1000px) {
+  .insight-layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .insight-home { width: min(100%, 40rem); margin-inline: auto; }
+}
+@media (max-width: 620px) {
+  .landing-page > #capabilities.insight { padding-block: 6rem 3rem; }
+  .insight-cards { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+}
